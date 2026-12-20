@@ -1,6 +1,5 @@
 [![Unit Tests](https://github.com/griswaldbrooks/halloween/actions/workflows/test.yml/badge.svg)](https://github.com/griswaldbrooks/halloween/actions/workflows/test.yml)
 [![Code Coverage](https://github.com/griswaldbrooks/halloween/actions/workflows/coverage.yml/badge.svg)](https://github.com/griswaldbrooks/halloween/actions/workflows/coverage.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=griswaldbrooks_halloween&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=griswaldbrooks_halloween)
 [![codecov](https://codecov.io/gh/griswaldbrooks/halloween/branch/main/graph/badge.svg)](https://codecov.io/gh/griswaldbrooks/halloween)
 
 # Halloween Haunted House - Reusable Components
@@ -93,16 +92,15 @@ pixi run deploy
 ### CMake Prototype (Experimental)
 **Location:** `cmake_prototype/`
 
-**Status:** ✅ Verified working with SonarCloud
+**Status:** ✅ Working
 
 A proof-of-concept demonstrating:
 - Zero code duplication
 - 100% C++ test coverage (21 GoogleTest tests)
-- SonarCloud integration that works
 - CMake build system
 - arduino-cli compatibility
 
-This prototype solves the C++ coverage display issue that hatching_egg currently has. See `cmake_prototype/README.md` for complete documentation and `cmake_prototype/NEXT_AGENT.md` for next steps.
+See `cmake_prototype/README.md` for complete documentation and `cmake_prototype/NEXT_AGENT.md` for next steps.
 
 **Quick Start:**
 ```bash
@@ -177,7 +175,6 @@ cd <other-project> && pixi run view-coverage      # Opens available reports
 - 📝 [COVERAGE.md](COVERAGE.md) - Complete documentation for local coverage
 
 **Coverage Reports:**
-- 📊 [SonarCloud Dashboard](https://sonarcloud.io/project/overview?id=griswaldbrooks_halloween) - Code quality & coverage
 - 📈 [Codecov](https://codecov.io/gh/griswaldbrooks/halloween) - Visual coverage reports
 
 All coverage metrics are automatically tracked and reported on GitHub PRs.
@@ -239,7 +236,7 @@ When making changes:
 
 ## 📦 Continuous Integration
 
-GitHub Actions automatically runs all unit tests on every push to ensure code quality and prevent regressions.
+GitHub Actions automatically runs all unit tests on every push to ensure code quality and prevent regressions. CodeQL scans the code for security problems.
 
 ## 🎃 Past Years
 

@@ -11,8 +11,7 @@
   "scripts": {
     "test": "npm run test --workspaces",
     "test:coverage": "npm run test:coverage --workspaces",
-    "coverage:report": "node scripts/merge-coverage.js",
-    "sonar": "sonar-scanner"
+    "coverage:report": "node scripts/merge-coverage.js"
   },
   "devDependencies": {
     "jest": "^29.7.0",

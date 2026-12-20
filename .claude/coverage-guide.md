@@ -88,13 +88,11 @@ When coverage is low:
 
 ## Coverage on GitHub
 
-- **SonarCloud:** Quality gate checks on PRs
 - **Codecov:** Visual coverage diffs on PRs
 - **GitHub Actions:** Workflow runs on every push
 
 ## Files Created
 
-- `sonar-project.properties` - SonarCloud configuration
 - `.github/workflows/coverage.yml` - GitHub Actions workflow
 - `scripts/run-coverage.sh` - Local coverage script
 - `COVERAGE.md` - Full coverage documentation

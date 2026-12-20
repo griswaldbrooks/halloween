@@ -5,10 +5,7 @@
  *
  * IMPORTANT: This generates lcov.info with relative paths (SF:server.js)
  * which are then fixed by ../scripts/fix-lcov-paths.sh in CI to add the
- * project prefix (SF:window_spider_trigger/server.js) for SonarCloud.
- *
- * NOTE: SonarCloud currently shows 0% coverage despite correct generation.
- * See SONARCLOUD_COVERAGE_ISSUE.md for investigation status.
+ * project prefix (SF:window_spider_trigger/server.js) for Codecov.
  */
 module.exports = {
   testEnvironment: 'node',

@@ -27,17 +27,13 @@ test = { cmd = "cd build && ctest --output-on-failure --verbose", depends-on = [
 test-quiet = { cmd = "cd build && ctest --output-on-failure", depends-on = ["build"], description = "Run tests with less output" }
 
 # === Coverage Generation ===
-# Generate coverage in SonarQube XML format (for SonarCloud)
-# CRITICAL: When using projectBaseDir in CI, paths must be relative to projectBaseDir
-# CI runs scanner with: projectBaseDir: cmake_prototype
-# Therefore coverage.xml paths must be: lib/servo_logic.cpp (NOT cmake_prototype/lib/servo_logic.cpp)
+# Generate coverage in SonarQube XML format (uploaded as a CI artifact)
 # The --root .. makes paths relative to cmake_prototype directory
 coverage-xml = { cmd = "cd build && gcovr --sonarqube ../coverage.xml --root .. --filter '../lib/.*' --exclude-throw-branches --exclude-unreachable-branches", depends-on = ["test"], description = "Generate SonarQube XML coverage report" }
 
-# Generate native .gcov files for SonarCloud CFamily sensor
-# These are processed during CFamily sensor analysis phase (solves timing issue)
+# Generate native .gcov files
 # Pattern matches hatching_egg coverage generation approach
-coverage-gcov = { cmd = "bash -c 'cd build && echo \"Generating native .gcov files for SonarCloud...\" && gcov -p lib/CMakeFiles/servo_logic.dir/servo_logic.cpp.gcda && mkdir -p ../coverage-cpp && mv *.gcov ../coverage-cpp/ && echo \"Native .gcov files generated in coverage-cpp/ ($(ls ../coverage-cpp/*.gcov 2>/dev/null | wc -l) files)\"'", depends-on = ["test"], description = "Generate native .gcov files for SonarCloud" }
+coverage-gcov = { cmd = "bash -c 'cd build && echo \"Generating native .gcov files...\" && gcov -p lib/CMakeFiles/servo_logic.dir/servo_logic.cpp.gcda && mkdir -p ../coverage-cpp && mv *.gcov ../coverage-cpp/ && echo \"Native .gcov files generated in coverage-cpp/ ($(ls ../coverage-cpp/*.gcov 2>/dev/null | wc -l) files)\"'", depends-on = ["test"], description = "Generate native .gcov files" }
 
 # Generate coverage in HTML format (for human viewing)
 coverage-html = { cmd = "mkdir -p coverage && cd build && gcovr --html-details ../coverage/index.html --root .. --filter '../lib/.*' --exclude-throw-branches --exclude-unreachable-branches", depends-on = ["test"], description = "Generate HTML coverage report" }

@@ -1,8 +1,10 @@
 #!/bin/bash
-# Fix LCOV paths to be relative to repository root for SonarCloud
+# Fix LCOV paths to be relative to repository root for Codecov
 #
 # Purpose: Jest generates lcov.info with relative paths (SF:server.js) but
-#          SonarCloud needs paths relative to repo root (SF:window_spider_trigger/server.js)
+#          Codecov needs paths relative to repo root (SF:window_spider_trigger/server.js),
+#          because projects share file names (both hatching_egg and
+#          spider_crawl_projection have a leg-kinematics.js)
 #
 # Idempotent: Safe to run multiple times - won't double-prefix
 #
@@ -35,4 +37,4 @@ if [[ -f "hatching_egg/coverage-js/lcov.info" ]]; then
   echo "✓ Fixed hatching_egg paths"
 fi
 
-echo "✓ All LCOV paths fixed for SonarCloud"
+echo "✓ All LCOV paths fixed for Codecov"

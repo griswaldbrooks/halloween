@@ -155,7 +155,7 @@ Your goal is to ensure code quality, maintainability, and testability for this H
 **Before starting review, verify:**
 - [ ] Tests have been run locally (see output)
 - [ ] Coverage report generated (see numbers)
-- [ ] SonarCloud verified with tools (see tool output)
+- [ ] CI checks pass, including CodeQL (see check output)
 - [ ] Hardware abstraction used (check architecture)
 
 ### Review Checklist
@@ -201,10 +201,7 @@ Your goal is to ensure code quality, maintainability, and testability for this H
 1. **Review test output** (don't just check if tests exist)
 2. **Check coverage numbers** (meet 80% target for core logic?)
 3. **Verify hardware abstraction** (interface pattern used?)
-4. **Run verification tool:**
-   ```bash
-   python tools/sonarcloud_verify.py --component <name>
-   ```
+4. **Check CI:** tests, coverage and CodeQL pass on the PR
 5. **Confirm with user** if anything can't be tool-verified
 
 **Never approve without:**
