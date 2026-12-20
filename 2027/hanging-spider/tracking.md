@@ -1,0 +1,70 @@
+## Eyes that follow a visitor at night
+
+I would put a **Camera Module 3 NoIR with the standard lens in the front abdomen**. Try waking the eyes at 8 to 10 m on a clear night. Aim them at one walker at 2 to 5 m. These are test goals. The first stage only needs to notice someone coming. Up close, a visitor who stops and stares should get a steady stare back.
+
+Radar was considered and rejected.
+
+### Eight plug-in eyes
+
+The 1,400 pixel night photo shows four lenses across, one dark, with a narrowing group below. I read a top lens as about 16 to 19 pixels against a 133 pixel brow. At 552 mm across the model that suggests 66 to 79 mm. Keep the round 2 count of four, two and two, provisional where lights overlap. Use eight matching **80 mm clear apertures**, 90 mm outside the black lip. Start the top row on 102 mm centres, the next pair 126 apart and the bottom pair 96 apart. Step the rows down 102 and 96 mm. Tilt them about 14°, 20° and 25° below horizontal. Check sight lines from the actual walk before cutting the chin.
+
+Make one round 70 mm board per eye. Lay 37 addressable RGB 5050s on a 10 mm triangular pitch in rows of 4, 5, 6, 7, 6, 5 and 4. The outer centres sit 30 mm from the middle. Even a pad envelope 4 mm beyond the centre fits the board radius. Put small local bypass capacitors and the cable pads on the back. Use a single LED lot and confirm its pinout and timing. Eight separate data outputs from a Pico with 5 V logic buffers let one failed eye go dark without taking out its neighbours. Use common returns with the data, short leads, series damping at each first pixel and local bulk capacitance per [Adafruit's guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels).
+
+Light a patch of seven adjacent LEDs against dim red. Put its centre two pitches left, dead centre or two pitches right, with intermediate blends. Keep the patch warm white edged in orange. Mix other colours in firmware. The two extremes are 40 mm apart, about 0.46° at 5 m and 0.29° at 8 m. Those are angles, not proof a passerby will read the gaze. Set a thin opal disc 9 mm in front of the emitters and a clear shallow dome beyond it. Start with a black perimeter and a short black honeycomb ending 3 mm shy of the disc. Reduce the gap if the whole dome goes pink. Try without the grid if dots show. The render shows the intended patch after diffusion.
+
+Clamp the flanged UV-stable dome to a rigid cup with a replaceable continuous silicone ring and hard stops outside the wet boundary. Use a sealed rear feedthrough and a capped, locking pigtail. A stepped carrier with two stiff vertical rails through-bolted to reinforced pads on the front sheet fixes each eye's horizontal axis. Extend the rails behind the lower pair to support the chin without loading the foam. A recessed captive lock ring releases one cup straight forward. Isolate just that branch and tether before releasing. A board repair on the bench gets a fresh seal and a new leak check. The rear hatch stays independent.
+
+### How much light and how much battery
+
+Start at night with the 30 background pixels per eye at RGB 12/0/0 and the seven bright ones at 96/48/16 out of 255, raw linear drive. Dim together for glare. Aim for at least 4 to 1 patch to surround luminance through a wet dome at the edge of the walk. Measure on a locked, unsaturated linear exposure with black level subtracted, then ask observers. No measured light output yet.
+
+Using [Adafruit's upper estimate](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels) of 60 mA full white, assume 20 mA per primary and provision another 1 mA idle per pixel. Eight eyes use 8 × 20 × (30 × 12 + 7 × 160) ÷ 255 + 296 = 1,225 mA, about **6.1 W at 5 V**. All white could demand about 18 A. Set a 1.5 A pattern budget, use a separate hardware current-limited, fault-latching eye supply around 2 A with protected branches and default off at reset. Test startup, a stuck frame and brownouts with a current-limited supply. Rate conductors and fuses to the actual fault sources. Keep compute on a separate regulator.
+
+The 6.1 W is the bright state. The empty walk gets short, dim blinks with the pixel supply off between them. See the [energy comparison](power.md).
+
+### How far it can see
+
+Use the [Raspberry Pi NoIR, product brief pp. 3 and 5](https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf). Its standard 66° by 41° view puts more samples on a distant walker than the 102° wide lens. Feed full-width frames with aspect ratio preserved into a 640 pixel person detector on a house-side [Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) with a [13 TOPS AI HAT+](https://www.raspberrypi.com/products/ai-hat/). Start with a supported quantized YOLO person class via [Raspberry Pi's Hailo camera pipeline](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html). Verify the input geometry, model licence and actual frame rate. The compute allowance is my estimate.
+
+Across a flat plane normal to the camera, width is 2 × distance × tan 33°. At 5 m a 450 mm wide person spans 44 pixels. At 10 m that falls to 22 pixels, about 84 pixels tall for a 1.7 m adult. At 12 m it is 18 pixels across. The wide lens gives only 12 pixels across at 10 m. Children, partial views, dark fabric, fog, motion blur and rain on the pane can erase that margin. Try 12 m as a stretch. Publish only the last distance that passes a night walk.
+
+Give the camera its own [Tendelux DI10](https://tendelux.com/collections/ir-illuminators/products/di10-ir-illuminator-for-security-cameras-vr-headsets), 10 W, 90°, IP65. Specify the [850 nm version with matching supply](https://warehousesoverstock.com/tendelux-di10-ir-illuminator-medium-range-infrared-flood-light-for-security-camera-w-power-adapter/). Confirm wavelength and adapter on the actual unit. Its advertised throw says little about this detector. Set it on a post about a metre to one side, aimed down the approach, out of direct view at close range. Check that web lighting lets the photocell switch on. The spider can turn out of the light.
+
+### The view over the skeletons
+
+[Cutaway of the abdomen](figures/lens.png). Put the entrance pupil in the darkest fold on the centreline of the widest belly, 840 mm above the plate underside, 480 mm toward the path from the rope. With the chin 1.050 m up, the plate underside sits 8 mm higher at 1.058 m. Adding 840 mm puts the lens at 1.898 m. The front of the model is 466 mm from the rope here. Give the black 26 mm clear pane a short tunnel with under 6 mm pupil setback. Pitch the pod down 16°. Check a full white field for edge clipping. Move two foam ribs out to 106 mm either side and interrupt the middle one around the bolted bracket. Use hard through-sleeves, a load spreader to the panel seats, stops and an independent tether. Check the 0.52 kg budget on a 214 mm arm, about 2.2 N·m at twice gravity.
+
+| Level yard, horizontal distance from rope | Brow 1.408 m, down 6° | Abdomen 1.898 m, down 16° |
+| --- | ---: | ---: |
+| Ground first enters bottom of frame | 3.11 m | 3.05 m |
+| A point 1.10 m up first enters | 0.91 m | 1.56 m |
+| Lowest visible height at 2 m | 0.55 m | 0.77 m |
+| Height hidden at 5 m by 1.75 m obstacle at 2 m | All below 2.35 m | 1.46 m |
+| Same at 10 m | All below 3.35 m | 0.97 m |
+
+Let x be the pupil projection, 0.288 or 0.480 m. The lower ray at distance d is lens height H minus (d − x) × tan(pitch + 20.5°). The ray over the obstacle is H + (1.75 − H) × (d − x)/(2 − x). These compare the same ground marks. The abdomen wins over a skeleton or an adult. The steeper tilt buys back the floor. Neither sees straight down. The higher view loses nearby short visitors first and has less margin above a distant tall person. At 10 m the upper ray is still 2.65 m high. Another 6° down drops it to 1.65 m. Test swing, the physical foreground props and the actual path grade.
+
+Split runoff from the crown at a ridge above the pane. Carry it around both sides, over a free drip edge. Fit a gasketed dry pod, black baffle, side cheeks, tilted pane, drain below and temperature monitor. Recess a dry radio window next to it. Keep the camera ribbon inside with the encoder. Take switched fused DC and differential data with return through downward glands, a drip loop, keyed sealed disconnect under the front rail and a second clip on the lower box. Cap both dry halves before separating the waist. Leave strain relief on each box. Keep slack clear of the rope and pilot seats.
+
+The waist can twist. Register both boxes mechanically, mark the front posts, and calibrate a walker straight in front after every reassembly. At 5 m, 5° of uncorrected relative turn gives about 0.44 m sideways error. Aim for under 2° loaded relative yaw including bracket flex. The brow moves with the eyes and avoids this error. Use it if the joint cannot repeat. Calibrate the 195 mm forward difference to the top eyes at 2 and 5 m. If range is uncertain use a dead band near centre.
+
+### Camera placement and the remaining alternative
+
+| Option | What it sees | Weather, light, power and motion |
+| --- | --- | --- |
+| Brow | Several people can produce separate boxes. Occlusion and costumes can confuse them. Bearing is already relative to the face as it turns. | NoIR also sees red. Use a separate flat window and black tunnel, with no wet or dry foam or carbon across it. Compare a visible-blocking 850 nm pass filter. Rain drops and illuminated fog can swamp the view. Allow 8 to 14 W with the detector aboard, or 2 to 2.6 W streaming to the house. |
+| One working eye | A clear pupil through a top eye could take the same lens. It needs a black tube all the way to its own flat pane, no diffuser or LEDs in the path. | It loses the centre of the moving patch, adds another seal and catches reflected red when the dome is wet. Same power and motion. Try a removable black mask at one eye on the stand. I favour a separate window because the whole lens stays available for gaze. |
+| Stand-alone camera on house or post | Same camera and lamp as above. Range now starts at the post. Check that the walk and spider both fit the view. A fixed view simplifies a crowd crossing. | Same optical limits and window, away from its own eye reflections. Move about 20 W to the house. Allow 0.3 W aboard for radio. Budget another $60 for receiver, marker and fittings. Needs current spider orientation. |
+| Small thermal array | [Melexis MLX90640](https://www.melexis.com/-/media/files/documents/datasheets/mlx90640-datasheet-melexis.pdf) gives 32 × 24, 55° by 35° for the narrow version. A torso spans about 2.8 pixels at 5 m and 1.4 at 10 m. Try 2 to 4 m. Groups merge. | Under 23 mA at 3.3 V, under 0.076 W for the chip. Allow 0.5 W with control and $85 before the long-wave IR window. Ordinary glass, carbon and wet or dry foam block the view. Ignores visible red. Hot cups, warm backgrounds and [fog or rain](https://www.flir.com/discover/rd-science/can-thermal-imaging-see-through-fog-and-rain) hurt contrast. Swing shifts all warm objects. |
+
+For the stand-alone fallback, calibrate lens distortion and the ground plane from surveyed marks. Map each person's feet onto that plane. Put a rigid asymmetrical marker with known dimensions on the frame facing the fixed camera. Calibrate the offset from marker to brow. Solve the marker's pose each frame, subtract the current spider position from the walker position and rotate that vector into the spider's axes. Send timestamped bearing and confidence only. A 20° yaw error misses by 1.8 m at 5 m. If the marker disappears, the feet are hidden or packets are older than 0.35 s, use idle eyes. Check IR contrast of the marker wet. No tether just to hold heading.
+
+### One real eye on a stand
+
+1. Mount one finished eye at 1.28 m on a ground-supported pivot. Move only the camera between the two candidate heights. Fit the intended window, lamp, black divider, casing and seals. Use a dry current-limited source and enclosed outdoor lighting per its maker. Keep close viewers away from the lamp. Aim only at the display approach. Process locally without recording pictures or identifying people. Log timings, bearings, missed passes and power.
+2. Mark 5, 8, 10 and 12 m on the approach. Do ten approaches each way at night, including dark costumes and shorter walkers. Require a persistent detection on at least 18 of 20 passes by each claimed distance. A far hit should brighten the red and give one slow blink. Check focus under IR, then lock it. Start near 1/100 s shutter and adjust for blur against noise.
+3. Mark left, centre and right within ±25° at 2, 3.5 and 5 m. Pause ten seconds and cross in pairs. Keep the most central stable person until lost, matching boxes by proximity between frames. Verify left with a known step. Require two consistent observations, smooth over 150 ms, centre within 5°, add 2° hysteresis and reach full travel at ±22°. Track at least ten updates a second. Allow 0.6 s acquisition and 0.35 s response once locked. Target at least 18 correct calls in 20 away from boundaries.
+4. Repeat with the eye off and bright, then with water on the outer pane, a moving web, ±15° yaw and 200 mm sideways motion. Use sealed hardware for wet trials. Measure direction relative to the moving face. Try the alternate pupil mask for flare. Ask observers to call at least 9 of 10 random gaze cues at 5 m. Repeat at 8 m for visibility alone. Log runtime, heat, handoffs and glare. Include ten empty minutes with at most one false chase. Shorten the range to what passes. If aiming fails, run the idle pattern.
+5. After a brief loss hold for 0.7 s, glide back to centre over one second, dim red and blink at irregular intervals. Stale data or compute failure puts the local Pico into idle. Electrical faults turn the lights off.
+
+[Axis's reflection tests](https://whitepapers.axis.com/en-us/ir-reflections-in-dome-cameras) explain the separate lamp and pane. The camera maker specifies 0 to 50 °C. Verify the whole assembly in its actual enclosure. All yard results above are targets awaiting tests.

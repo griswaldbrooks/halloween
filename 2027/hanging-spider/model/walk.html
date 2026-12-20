@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The night walk · Spider sight lines</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f6;color:#1d292e;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1130px,100% - 32px);margin:22px auto 40px}header,.bar,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.04em;line-height:1.1}
+header{justify-content:space-between;margin-bottom:8px}p{max-width:80ch}button,select,input{font:inherit;accent-color:#046359}
+button,select{min-height:42px;padding:6px 12px;border:1px solid #b8c6c5;border-radius:6px;background:white;color:#173e3c;cursor:pointer;font-weight:600}
+button[aria-pressed=true],button.action{background:#075e57;color:white;border-color:#075e57}
+button:disabled{opacity:.5}.bar{margin:15px 0 10px}.bar button{flex:1}.row{justify-content:space-between;margin-top:10px}
+main>div.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(318px,1fr);gap:24px;align-items:start}
+canvas{display:block;width:100%;border-radius:8px;background:#111b28}#yard{touch-action:none;cursor:grab}
+.face{position:relative;overflow:hidden;cursor:zoom-in}.face span{position:absolute;bottom:7px;left:10px;color:#fff;font-size:13px;background:#101922dc;padding:3px 8px;border-radius:3px}
+.key{display:flex;justify-content:space-between;font-size:14px;padding-top:6px;color:#415253}
+b{font-weight:650}h2{font-size:19px;letter-spacing:-.02em}
+aside{margin-top:15px}.data{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:12px 0}
+.data span{border-bottom:1px solid #cdd7d6;padding-bottom:6px;font-size:14px;color:#4a5b60}
+.data b{display:block;color:#173439;font-size:19px;font-variant-numeric:tabular-nums}
+label{font-weight:500}label input[type=range]{width:100%;margin:7px 0;display:block}
+output{float:right;font-variant-numeric:tabular-nums}.knobs{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:12px 0}
+details{border-top:1px solid #cad3d4;padding:12px 0;margin-top:15px}summary{cursor:pointer;font-weight:650;color:#075e57}
+details p{margin-top:10px}.info{font-size:14px;color:#42565a;margin-top:12px}
+@media(max-width:790px){main{width:min(100% - 24px,560px);margin-top:14px}main>div.layout{display:block}
+header button{font-size:14px}aside{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}
+.data{display:block;margin:0}.data span{display:flex;justify-content:space-between;gap:4px;font-size:13px;padding:4px 0}
+.data b{font-size:14px}.face span{display:block;position:static;text-align:center;font-size:11px;background:transparent;color:#304049}.bar{margin:10px 0 8px}
+.row{gap:5px}button,select{font-size:14px;padding:5px 9px}.key{font-size:12px}.knobs{font-size:14px;gap:8px 12px}
+#detail{grid-column:1/-1}.big aside{display:block}.big .face{margin-bottom:10px}
+}
+</style>
+<main>
+<header><h1>The night walk</h1><button id="reset">Reset scene</button></header>
+<p>Drag a walker and release to park them. Tap a parked walker to let them walk again.</p>
+<div class="layout"><div>
+<div class="bar" aria-label="Camera position"><button data-cam="brow">Brow</button><button data-cam="abdomen" aria-pressed="true">Abdomen</button><button data-cam="house">House</button></div>
+<canvas width="840" height="730" id="yard" aria-label="Yard from above the path. Drag the labelled people." tabindex="0"></canvas>
+<div class="key"><span>Teal · visible ground</span><span>Gold ring · chosen walker</span></div>
+<div class="row"><button class="action" id="add">+ Walker</button><button id="crowd">Crossing</button><button id="pause">Pause</button><button id="clear">Clear</button></div>
+</div><div>
+<aside><div class="face"><canvas id="face" width="960" height="700" aria-label="Front view of all eight illuminated eyes"></canvas><span>From the path</span></div>
+<div class="data"><span>State<b id="lock">Idle</b></span><span>Gaze<b id="direction">Centre</b></span><span>Pitch<b id="pitch"></b></span><span>Aim error<b id="error">–</b></span></div>
+<p id="detail" class="info"></p></aside>
+<div class="knobs">
+<label>Wind <output id="wv"></output><input id="wind" type="range" min="0" max="100" value="50"></label>
+<label>Twist <output id="tv"></output><input id="twist" type="range" min="-15" max="15" value="0"></label>
+<label>Misses <output id="mv"></output><input id="miss" type="range" min="0" max="60" value="10" step="5"></label>
+<label>Delay <output id="dv"></output><input id="delay" type="range" min="0" max="500" step="10" value="150"></label>
+<label>Reach <output id="rv"></output><input id="range" type="range" min="4" max="12" value="10"></label>
+<label>Walker <select id="selected" aria-label="Select a walker"></select></label>
+</div>
+<div class="row"><label><input type="checkbox" id="obstacle"> 1.75 m skeleton</label><label id="marker" hidden><input type="checkbox" id="lost"> Hide marker</label></div>
+<div class="row"><button id="short">Change height</button><button id="remove">Remove walker</button></div>
+</div></div>
+<p class="info"><b>Geometry and control logic only.</b> This cannot tell whether the camera recognises a person at night. Detection, wind, camera delay and distances are assumptions. No camera access or network connection.</p>
+<details><summary>What the simulation assumes</summary>
+<p>The rope is at zero. Dimensions follow the design. The top of the cephalothorax is 1.60 m high. The lens sees 66° by 41°. The brow is 1.41 m up, tipped 6° down. The abdomen is 1.90 m up, tipped 16°. The house camera is 3 m left, 2 m behind, 3.2 m up and aimed 33° right and 24° down. Teal shows where the lens sees the floor up to the selected range. A face can still appear above the near edge. The house model requires both a foot point and a visible orientation marker.</p>
+<p>The spider swings as a 3 m pendulum through up to 20 cm, with up to 15° of yaw each way every six seconds. Twist adds a fixed yaw between boxes. The stand-in skeleton blocks a solid 42 cm width at 2 m. Walker height is 1.70 or 1.12 m. Four samples up each body approximate visibility. Each hidden sample adds eight percentage points of dropouts. Base misses double at 10 m. Allow 4% range noise and ±1° angle noise, doubled angle noise at the house. Marker pose is otherwise ideal.</p>
+<p>At ten samples per second choose a central walker within 5 m first. Require two similar hits. Hold that track through crossings by bearing and range, bridge 0.7 s of missing boxes and return to centre over one second. Discard packets over 350 ms old. A distant walker wakes the spider but does not steer it. Bearing error compares the filtered estimate against the current direction from the face. The glow stays centred inside 5°, needs 7° to start moving and reaches ±20 mm at ±22°. Eight 80 mm eyes use a seven-pixel highlight on a 37-pixel board. This is a straight-on close view, with brightness exaggerated between blinks.</p>
+<p>Use arrow keys to position the selected walker. Space on the yard pauses. Drag a short walker close to the rope, switch cameras, then compare the same crossing with and without twist.</p>
+</details></main>
+<script>
+const MODEL=__MODEL__;
+const portrait=new Image();portrait.src="data:image/webp;base64,__FACE__";
+__TRACKER__
+__YARD__
+__UI__
+</script></html>

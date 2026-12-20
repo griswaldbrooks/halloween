@@ -18,6 +18,7 @@ halloween/
 ├── twitching_body/            # Servo-controlled twitching victim
 ├── window_spider_trigger/     # Motion-triggered video scare
 ├── 2025/                      # Year-specific materials (layouts, scripts, etc.)
+├── 2027/                      # Hanging spider redesign: page, simulation, report, bench files
 └── [YEAR]/                    # Future years...
 ```
 
