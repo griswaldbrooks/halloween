@@ -366,21 +366,6 @@ hatching_egg/
      run: |
        cd hatching_egg
        pixi run coverage
-
-   - name: Upload to SonarCloud
-     # ... existing SonarCloud step ...
-   ```
-
-2. **Update sonar-project.properties**
-   ```properties
-   # Update source locations
-   sonar.sources=lib
-
-   # Update coverage path
-   sonar.coverageReportPaths=coverage.xml
-
-   # Update exclusions
-   sonar.exclusions=build/**,arduino/**
    ```
 
 ### Phase 10: Commit and Verify (5 minutes)
@@ -404,11 +389,6 @@ hatching_egg/
    git push origin cmake-migration
    # Watch GitHub Actions - should pass
    ```
-
-3. **Verify SonarCloud**
-   - Check SonarCloud dashboard
-   - Coverage should still show 85.9%+
-   - No duplicate code warnings
 
 ## Rollback Plan
 
@@ -437,7 +417,6 @@ After migration, verify:
 - ✅ Hardware functions correctly
 - ✅ No duplicate files remain
 - ✅ CI/CD passes
-- ✅ SonarCloud shows coverage
 
 ## Common Issues and Solutions
 

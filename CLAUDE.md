@@ -174,7 +174,6 @@ All projects should maintain at least 80% test coverage. Current status:
 - ✅ hatching_egg: 92.12% JS, 85.9% C++ (241 tests)
 - ✅ spider_crawl_projection: 97.48% (11 test suites + 2 regression prevention suites with 15 tests)
 - ✅ window_spider_trigger: **98.62% local** (93 tests, 0 skipped) - **REFACTORED Nov 2025**
-  - ⚠️ **SONARCLOUD ISSUE RESOLVED**: Coverage exclusions properly configured
 - ❌ twitching_body: 0% - **Priority 1** (needs refactoring)
 
 ### Test Organization
@@ -430,7 +429,7 @@ pixi task list 2>&1 | grep "coverage"
 ### When to Build Tools
 
 Build tools when you encounter:
-- **Verification challenges**: "I can't tell if SonarCloud has the coverage data"
+- **Verification challenges**: "I can't tell if the service has our data"
 - **API access**: Public APIs exist but no UI or CLI tool leverages them
 - **Repetitive tasks**: Same verification needed across multiple projects
 - **CI/CD integration**: Automated checks need programmatic access
@@ -445,24 +444,6 @@ All tools should:
 - **Provide human-readable output**: Clear formatting, status indicators
 - **Be easy to run**: No complex setup, minimal dependencies
 - **Exit codes**: 0 for success, non-zero for failure (CI-friendly)
-
-### Example: SonarCloud Verification Tool
-
-**Problem:** "SonarCloud web UI is confusing, I can't verify if coverage integration works"
-
-**Wrong approach:**
-- Refresh UI repeatedly hoping it updates
-- Make assumptions about what's there
-- Give up and say "I can't verify"
-
-**Correct approach:**
-1. Explore SonarCloud REST APIs (they exist!)
-2. Build `tools/sonarcloud_verify.py` to query API directly
-3. Test the tool thoroughly (18 unit tests)
-4. Document usage in `tools/README.md`
-5. Use tool to verify ACTUAL state
-
-**Result:** Tool reveals window_spider_trigger has 96.6% coverage in SonarCloud, contradicting assumptions that it was 0%.
 
 ### Tool-Building Workflow
 
@@ -490,35 +471,6 @@ All tools should:
    - Add to CI/CD if appropriate
    - Make it discoverable
    - Keep it maintained
-
-### Available Tools
-
-#### tools/sonarcloud_verify.py
-
-Verifies SonarCloud coverage state by querying the API directly.
-
-**Usage:**
-```bash
-# Check specific component
-python tools/sonarcloud_verify.py \
-    --project griswaldbrooks_halloween \
-    --component window_spider_trigger
-
-# Compare with local coverage
-python tools/sonarcloud_verify.py \
-    --project griswaldbrooks_halloween \
-    --component window_spider_trigger \
-    --compare-local window_spider_trigger/coverage/lcov.info
-```
-
-**What it reveals:**
-- Which files SonarCloud actually has coverage for
-- Exact coverage percentages per file
-- Files that exist but have no coverage data
-- Comparison with local coverage reports
-- Path mismatches between local and SonarCloud
-
-**See:** `tools/README.md` for detailed documentation
 
 ### Tool Development Tips
 
@@ -588,121 +540,18 @@ Before marking work complete:
 **Last Updated:** 2025-11-11
 **Target:** Achieve 80%+ coverage across all projects
 
-## Current Investigation: SonarCloud C++ Coverage Display
-
-**Status (2025-11-11):** Under active investigation
-
-**Problem:**
-- Local C++ coverage: 85.9% (171 GoogleTest tests) ✅
-- SonarCloud C++ coverage: Not displaying ⚠️
-- SonarCloud IS analyzing C++ files (shows code issues) ✅
-- SonarCloud IS parsing .gcov files (confirmed in logs) ✅
-
-**What Works:**
-- Compilation database generation (compile_commands.json)
-- C++ analysis enabled (sonar.cpp.file.suffixes=.h,.cpp)
-- .gcov files generated (hatching_egg/coverage-cpp/*.gcov)
-- SonarCloud processing .gcov files (no parse errors)
-
-**What Doesn't Work:**
-- Coverage data not displayed in dashboard
-- Header files show "No coverage data"
-
-**Hypothesis:**
-Path mismatch between .gcov Source: paths and SonarCloud file keys.
-
-**Next Steps:**
-1. Use tools/sonarcloud_verify.py to see actual SonarCloud state
-2. Compare .gcov Source: paths with SonarCloud file keys
-3. Try adding sonar.cfamily.gcov.pathPrefix property
-4. Verify fix with tool before claiming success
-
-**For Next Agent:**
-- Check docs/archive/sessions/ for historical investigation context
-- Run verification tool FIRST before making changes (tools/sonarcloud_verify.py)
-- Don't claim fixes work without tool confirmation
-- Ask user to verify in dashboard (agents can't see UI)
-
-**References:**
-- Tool usage: tools/README.md
-- API details: tools/SONARCLOUD_API.md
-- Historical investigations: docs/archive/investigations/
-
-## SonarCloud Coverage Integration
-
-### Resolution: Browser-Only Files Coverage Exclusion (Nov 2025)
-
-**Status:** ✅ RESOLVED - Coverage now correctly reflects testable code
-
-**Root Cause:**
-SonarCloud was analyzing browser-only JavaScript files (that cannot be tested in Node.js) as source code without coverage data, causing artificially low coverage metrics.
-
-**Affected Files:**
-- `window_spider_trigger/public/client.js` (201 lines) - Browser Socket.IO client
-- `spider_crawl_projection/spider-animation.js` (688 lines) - Browser canvas/DOM code
-
-**Solution Applied:**
-Updated `sonar-project.properties` to exclude browser-only files from coverage metrics:
-```properties
-sonar.coverage.exclusions=...,**/public/**,**/spider-animation.js
-```
-
-**Key Distinction:**
-- `sonar.exclusions` = Don't analyze at all (no code quality checks)
-- `sonar.coverage.exclusions` = Analyze for quality, but don't expect coverage ✅
-
-**Expected Results After Fix:**
-- window_spider_trigger: ~95%+ coverage (was showing 0%)
-- spider_crawl_projection: ~95%+ coverage (was showing ~66%)
-
-**For Future Projects:**
-When creating projects with browser-only code:
-1. Add `**/public/**` to sonar.coverage.exclusions immediately
-2. Document which files are browser-only in README
-3. Separate browser and Node.js code into different directories when possible
-
 ## CMake Prototype for C++ Coverage (November 2025)
 
 **Location:** `cmake_prototype/`
 **Branch:** `test/cmake-prototype`
-**Status:** ✅ Complete and verified in SonarCloud
+**Status:** ✅ Complete
 
 ### Purpose
 
-This prototype demonstrates a solution to the hatching_egg SonarCloud C++ coverage issue:
+This prototype demonstrates a CMake structure for Arduino C++ code:
 - 100% test coverage (21 GoogleTest tests)
-- SonarCloud successfully displays coverage
 - Zero code duplication
 - Works with arduino-cli
-
-### Root Cause Analysis
-
-**Why hatching_egg fails (85.9% local, 0% SonarCloud):**
-1. **No compile_commands.json** - SonarCloud CFamily sensor requires this for C++ analysis
-2. **Wrong coverage format** - Using .gcov files instead of SonarQube XML format
-3. **Code duplication** - Multiple copies of headers cause SonarCloud ambiguity
-
-**Why prototype works:**
-1. **CMake generates compile_commands.json** - `CMAKE_EXPORT_COMPILE_COMMANDS=ON`
-2. **gcovr generates XML format** - SonarQube XML format that SonarCloud processes correctly
-3. **Zero duplication** - Single source of truth in lib/ directory
-
-### Key Technical Findings
-
-#### compile_commands.json is REQUIRED
-```cmake
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)  # CRITICAL for SonarCloud
-```
-Without this file, SonarCloud CFamily sensor cannot analyze C++ files.
-
-#### Coverage Format Matters
-- ✅ **gcovr → SonarQube XML format** (what SonarCloud needs)
-- ❌ **gcov → .gcov files** (what hatching_egg uses)
-- ❌ **lcov → LCOV format** (doesn't work with SonarCloud C++)
-
-#### Code Duplication Breaks Coverage Attribution
-- Multiple copies of same file = SonarCloud can't determine which to use
-- Single source file = clear coverage attribution
 
 ### Project Structure
 
@@ -731,8 +580,7 @@ cmake_prototype/
 1. **Zero code duplication** - Headers live in lib/, both tests and Arduino sketches use them
 2. **Industry-standard build system** - CMake is widely used and well-supported
 3. **Better IDE support** - compile_commands.json enables full IntelliSense/clangd
-4. **SonarCloud compatibility** - Coverage displays correctly
-5. **arduino-cli still works** - Libraries in lib/ are automatically discovered
+4. **arduino-cli still works** - Libraries in lib/ are automatically discovered
 
 ### Verification Results
 
@@ -745,10 +593,6 @@ cmake_prototype/
 - GitHub Actions workflow passing
 - gcovr XML coverage generated
 
-✅ **SonarCloud:**
-- Coverage displaying correctly (100%)
-- Dashboard: https://sonarcloud.io/dashboard?id=griswaldbrooks_halloween&branch=test%2Fcmake-prototype
-
 ### For Next Agent
 
 **Read these in order:**
@@ -758,19 +602,8 @@ cmake_prototype/
 4. `cmake_prototype/docs/MIGRATION.md` - How to migrate step-by-step
 
 **Decision to make:**
-- **Option A (Recommended):** Migrate hatching_egg to CMake (~90 minutes, solves everything)
-- **Option B:** Try quick fixes (compile_commands.json + gcovr, may not fully solve)
-- **Option C:** Keep as reference documentation
-
-**Key insight:** This proves that the SonarCloud C++ coverage issue CAN be solved. The prototype demonstrates a working implementation with 100% coverage visible in SonarCloud.
-
-### Lessons Learned
-
-1. **SonarCloud requires specific formats** - Not all coverage formats work
-2. **compile_commands.json is non-negotiable** - CFamily sensor must have this
-3. **Duplication causes silent failures** - SonarCloud won't warn, just won't show coverage
-4. **CMake works with Arduino** - arduino-cli discovers libraries in lib/ automatically
-5. **Tool verification is critical** - Use tools/sonarcloud_verify.py to verify actual state
+- **Option A (Recommended):** Migrate hatching_egg to CMake (~90 minutes, removes the duplicate headers)
+- **Option B:** Keep as reference documentation
 
 ### Research Documentation
 

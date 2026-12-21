@@ -31,18 +31,9 @@ xdg-open spider_crawl_projection/coverage/index.html
 xdg-open hatching_egg/coverage/index.html
 ```
 
-### GitHub - SonarCloud
-
-Coverage reports are automatically uploaded to SonarCloud on every push and pull request.
-
-**View on SonarCloud:**
-1. Go to https://sonarcloud.io/organizations/griswaldbrooks
-2. Select the "Halloween Haunted House" project
-3. View coverage metrics, code smells, and quality gates
-
 ### GitHub - Codecov
 
-Coverage is also uploaded to Codecov for visual diff reporting.
+Coverage is uploaded to Codecov for visual diff reporting.
 
 **Setup Codecov (one-time):**
 1. Go to https://codecov.io/
@@ -94,35 +85,13 @@ Coverage is also uploaded to Codecov for visual diff reporting.
 - **Testing:** Hardware integration tests only
 - **No coverage task:** Hardware-dependent code only
 
-## SonarCloud Setup (one-time)
-
-If you need to set up SonarCloud from scratch:
-
-1. **Create SonarCloud account:**
-   - Go to https://sonarcloud.io/
-   - Sign in with GitHub
-
-2. **Create organization:**
-   - Create organization `griswaldbrooks`
-   - Import the `halloween` repository
-
-3. **Get SONAR_TOKEN:**
-   - Go to Account → Security
-   - Generate a new token
-   - Add to GitHub Secrets as `SONAR_TOKEN`
-
-4. **Verify configuration:**
-   - Check `sonar-project.properties` in repo root
-   - Ensure projectKey matches: `griswaldbrooks_halloween`
-
 ## GitHub Actions Workflow
 
 The coverage workflow (`.github/workflows/coverage.yml`) automatically:
 1. Runs tests with coverage for all projects
 2. Uploads coverage to Codecov
-3. Runs SonarCloud analysis
-4. Uploads coverage artifacts for download
-5. Provides a summary in the workflow output
+3. Uploads coverage artifacts for download
+4. Provides a summary in the workflow output
 
 ## Coverage Metrics
 
@@ -159,14 +128,6 @@ pixi install
 pixi run coverage
 ```
 
-### SonarCloud analysis failing
-
-Check these common issues:
-1. Ensure `SONAR_TOKEN` is set in GitHub Secrets
-2. Verify `sonar-project.properties` has correct projectKey
-3. Check that coverage files exist before SonarCloud step
-4. Review workflow logs for specific errors
-
 ### Codecov upload failing
 
 1. Verify `CODECOV_TOKEN` is set in GitHub Secrets
@@ -200,5 +161,4 @@ pixi run view-coverage
 
 - [Jest Documentation](https://jestjs.io/docs/getting-started)
 - [c8 (Istanbul) Documentation](https://github.com/bcoe/c8)
-- [SonarCloud Documentation](https://docs.sonarcloud.io/)
 - [Codecov Documentation](https://docs.codecov.com/)

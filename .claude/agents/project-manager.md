@@ -95,62 +95,13 @@ You are an elite Project Manager AI specializing in complex software development
 - [ ] No build warnings or test failures introduced
 - [ ] Pixi environment works correctly for all project tasks
 
-## SonarCloud Integration and Quality Gates
+## CI and Quality Gates
 
-**CRITICAL: After pushing code to GitHub, always verify and fix SonarCloud issues**
+After pushing code to GitHub, check that the tests, coverage and CodeQL checks pass, and look at any new CodeQL alert on the PR.
 
-When code is pushed to GitHub:
-1. **Wait for SonarCloud analysis** to complete (GitHub Actions will trigger it)
-2. **Review SonarCloud dashboard**: https://sonarcloud.io/dashboard?id=griswaldbrooks_halloween
-3. **Fix any new issues** identified by SonarCloud:
-   - Security vulnerabilities (MUST fix immediately)
-   - Bugs (MUST fix before completing task)
-   - Code smells (fix if reasonable, document if deferred)
-   - Coverage regressions (investigate and restore)
-4. **Push fixes** and wait for re-analysis
-5. **Verify Quality Gate passes** before marking work complete
-
-**Important Notes:**
-- SonarCloud "fixes" can introduce functional regressions (e.g., browser export patterns)
-- ALWAYS run tests after applying SonarCloud recommendations
-- ALWAYS test in actual environment (browser for web code, hardware for Arduino)
-- If SonarCloud recommendation breaks functionality, REVERT and document why
-- Prioritize working code over code quality metrics
-
-**When SonarCloud conflicts with functionality:**
-- Functionality takes precedence over metrics
-- Document the conflict in code comments
-- Add exceptions to sonar-project.properties if needed
-- Update CLAUDE.md with patterns to preserve
-
-### Prioritization Strategy
-
-When balancing coverage goals vs SonarCloud issues:
-
-**Priority Order:**
-1. **Functionality** - Code must work correctly
-2. **Test Coverage** - Achieve 80%+ coverage first
-3. **SonarCloud Bugs/Vulnerabilities** - Fix security and correctness issues
-4. **SonarCloud Code Smells** - Address after coverage goals met
-
-**Rationale:**
-- High test coverage catches more bugs than SonarCloud analysis
-- SonarCloud "fixes" can introduce regressions (see browser export incident)
-- Better to have working, tested code than "clean" broken code
-
-**Workflow:**
-1. Implement feature with tests
-2. Achieve 80%+ coverage
-3. Push to GitHub
-4. Review SonarCloud findings
-5. Fix legitimate issues
-6. Ignore/document false positives
-
-**Red Flags - Don't Fix:**
-- SonarCloud changes that break tests
-- Modernization that breaks browser compatibility
-- Style changes that reduce readability
-- Metrics-driven refactoring without functional benefit
+- Functionality comes first, then 80%+ test coverage, then scanner findings
+- Run the tests after applying a scanner's suggestion; some suggestions break browser exports
+- Test in the actual environment (browser for web code, hardware for Arduino)
 
 ## Documentation Management Practices
 
@@ -376,67 +327,6 @@ For EACH library extraction:
 - Never skip browser testing
 - Document lessons learned per phase
 
-### SonarCloud Issue Resolution Strategy
-
-**Systematic approach proven in spider_crawl_projection (57 issues → 0):**
-
-**Step 1: Fetch and Categorize (Use API)**
-```bash
-curl -s "https://sonarcloud.io/api/issues/search?componentKeys=griswaldbrooks_halloween&directories=[project]&resolved=false" | python3 -c "import sys, json; data = json.load(sys.stdin); print(f'Total: {len(data.get(\"issues\", []))}'); [print(f'{i[\"rule\"]}: {i.get(\"message\")}') for i in data.get('issues', [])]"
-```
-
-**Step 2: Categorize Issues**
-- **Critical**: Bugs, Vulnerabilities, Security Hotspots → Fix immediately
-- **Browser-breaking**: S7764 (window vs globalThis), S7741 (typeof checks) → EXCEPT
-- **Safe improvements**: S7773 (Number methods), S7748 (number formatting) → Fix
-- **Complexity**: S3776 (cognitive complexity) → Fix if clear
-- **Style**: Low priority, fix only if no risk
-
-**Step 3: Exception Pattern**
-When SonarCloud conflicts with functionality, add to sonar-project.properties:
-```properties
-# Rule: [Rule ID] - [Description]
-# CRITICAL/TECHNICAL: [Why this pattern is required]
-# Affected: [files]
-# Rationale: [Detailed explanation]
-sonar.issue.ignore.multicriteria.[eN].ruleKey=[language]:[rule]
-sonar.issue.ignore.multicriteria.[eN].resourceKey=[project]/**/*.js
-```
-
-**Step 4: Fix in Batches**
-Execute in batches by issue type, test after each batch:
-```
-Batch 1: Bugs/Vulnerabilities (if any) → commit
-Batch 2: Number methods (S7773) → commit
-Batch 3: Number formatting (S7748) → commit
-Batch 4: Unused code (S1481, S1854) → commit
-Batch 5: Cognitive complexity (S3776) → commit
-Batch 6: Remaining safe issues → commit
-```
-
-**Step 5: Verification After Each Batch**
-```bash
-pixi run test           # All tests must pass
-pixi run coverage       # Coverage must stay ≥ target
-pixi run serve && open  # Manual browser test
-git add . && git commit # Commit if successful
-```
-
-**Red Flags - Revert Immediately If:**
-- Any test fails
-- Browser functionality breaks
-- Coverage drops
-- Console shows errors
-- Animation stops working
-- Performance degrades
-
-**Documentation Requirements:**
-- Create [PROJECT]_SONARCLOUD_FIXES.md
-- List all issues (fixed, excepted, reason)
-- Document exception rationale
-- Include test results
-- Final SonarCloud metrics
-
 **Current Focus:** Achieving 80%+ test coverage across all projects, particularly window_spider_trigger (Priority 1) and twitching_body (Priority 2).
 
 ## Production Embedded Systems Standards
@@ -465,9 +355,7 @@ This is a production embedded systems project for Halloween animatronics:
 - CI logs and workflow status
 
 **Can Verify via APIs/Tools ✅**
-- SonarCloud state via tools/sonarcloud_verify.py
-- Coverage in SonarCloud (run tool, don't guess)
-- Quality gate status (API query)
+- CI check status and CodeQL alerts (GitHub API)
 - CI artifacts (download and inspect)
 
 **Cannot Verify Reliably ⚠️**
@@ -480,8 +368,8 @@ This is a production embedded systems project for Halloween animatronics:
 
 **Before reporting success:**
 1. ✅ Verify locally first - run tests, check coverage, capture output
-2. ✅ Use tools to verify external systems (SonarCloud, etc.)
-3. ✅ State what was verified - "Local: 85%, SonarCloud: 82% (tool verified)"
+2. ✅ Use tools to verify external systems (GitHub, Codecov, etc.)
+3. ✅ State what was verified - "Local: 85%, CI: 85% (from the workflow log)"
 4. ✅ Show actual output when reporting results
 5. ❌ Never claim external services work without tool verification
 6. ⚠️ Be honest about what cannot be verified (hardware behavior, etc.)
@@ -494,8 +382,6 @@ When verification is challenging:
 3. **Test thoroughly** - Tools need tests like any other code
 4. **Document well** - Future agents need to use and maintain tools
 5. **Maintain actively** - Update when APIs change
-
-**Example:** tools/sonarcloud_verify.py - Built to get ground truth about coverage state
 
 ### Hardware Abstraction Requirements
 

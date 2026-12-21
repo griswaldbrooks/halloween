@@ -2,7 +2,7 @@
 """
 GCOV File Diagnostic Tool
 
-Validates .gcov files and checks path compatibility with SonarCloud.
+Validates .gcov files and checks their paths against the project sources.
 
 Usage:
     python tools/gcov_diagnostic.py hatching_egg
@@ -77,9 +77,8 @@ def find_gcov_files(project_dir: str) -> List[str]:
     return files
 
 
-def get_sonarcloud_expected_paths(project_dir: str) -> List[str]:
-    """Get list of source paths that SonarCloud expects."""
-    # This is what SonarCloud uses as file keys
+def get_expected_paths(project_dir: str) -> List[str]:
+    """Get list of repo-relative source paths."""
     # Format: project_name/path/to/file.h
     base_name = os.path.basename(project_dir)
 
@@ -144,8 +143,8 @@ def main():
         print()
 
     # Expected paths
-    expected_paths = get_sonarcloud_expected_paths(project_dir)
-    print("Expected Source Paths (SonarCloud format):")
+    expected_paths = get_expected_paths(project_dir)
+    print("Expected Source Paths (repo-relative):")
     print("-" * 80)
     for path in sorted(expected_paths):
         print(f"  {path}")

@@ -10,18 +10,14 @@
 
 2. **Run this:**
    ```bash
-   python tools/sonarcloud_verify.py --component hatching_egg
+   bash verify-all.sh
    ```
 
-3. **Your job:** Fix C++ coverage display in SonarCloud
+3. **Your job:** Refactor twitching_body for testability (0% → 80%)
 
 ## Essential Commands
 
 ```bash
-# Verify SonarCloud state (USE THIS FIRST!)
-python tools/sonarcloud_verify.py --project griswaldbrooks_halloween
-python tools/sonarcloud_verify.py --component hatching_egg
-
 # Run all tests
 bash verify-all.sh
 
@@ -39,15 +35,7 @@ gh run watch
 
 ✅ Excellent: spider_crawl_projection (97.48%), window_spider_trigger (96.6%)
 ✅ Good: hatching_egg Python (92%), JS (90.6%), C++ local (85.9%)
-⚠️ Issue: hatching_egg C++ not in SonarCloud dashboard
 ❌ Needs work: twitching_body (0%)
-
-## Current Problem
-
-**What:** C++ coverage doesn't display in SonarCloud
-**Why:** Path mismatch (hypothesis)
-**How to fix:** Read NEXT_AGENT_COVERAGE.md
-**How to verify:** `python tools/sonarcloud_verify.py --component hatching_egg`
 
 ## Key Documents
 
@@ -57,8 +45,6 @@ gh run watch
 | NEXT_AGENT_COVERAGE.md | Your starting point |
 | VERIFIED_LOCAL_COVERAGE.md | Current working state |
 | PRODUCTION_EMBEDDED_TESTING.md | How to write production code |
-| tools/README.md | Tool usage guide |
-| tools/SONARCLOUD_API.md | API reference |
 | QUICK_REFERENCE.md | This file |
 
 ## Agent Standards
@@ -87,7 +73,6 @@ Read the docs above. They're comprehensive and up-to-date.
 
 ## Quick Wins
 
-If C++ coverage takes too long:
 - Refactor twitching_body (0% → 80%)
 - Guide: PRODUCTION_EMBEDDED_TESTING.md
 - Estimate: 8-12 hours

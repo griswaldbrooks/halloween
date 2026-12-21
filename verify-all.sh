@@ -51,9 +51,6 @@ echo "  cd hatching_egg && pixi run coverage-all"
 echo "  cd window_spider_trigger && pixi run test-coverage"
 echo "  cd spider_crawl_projection && pixi run coverage"
 echo ""
-echo "Or verify SonarCloud state:"
-echo "  python tools/sonarcloud_verify.py --project griswaldbrooks_halloween"
-echo ""
 echo "════════════════════════════════════════════════════════════════════════════════"
 
 if [ "$ALL_PASSED" = true ]; then

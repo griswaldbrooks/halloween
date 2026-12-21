@@ -9,29 +9,7 @@
 
 ## ✅ Resolved Issues
 
-### 1. SonarCloud Integration
-**Status:** ✅ **FIXED** (2025-11-08)
-**Actions Completed:**
-- Token configured and working
-- GitHub Action updated to v6
-- Automatic Analysis disabled
-- CI/CD pipeline passing
-- Dashboard: https://sonarcloud.io/dashboard?id=griswaldbrooks_halloween
-
-### 2. SonarCloud Code Quality
-**Status:** ✅ **COMPLETE** (2025-11-08)
-**Issues Fixed:** 116 of 117 (99%)
-**Technical Debt Eliminated:** 330+ minutes
-
-**Commits:**
-- Phase 5: `54f4199` - Fixed 24 issues
-- Phase 6: `13c89b3` - Fixed 6 issues
-- Phase 7: `d285246` - Fixed 4 issues
-- Phase 8: `fa4385b` - Fixed 2 issues
-
-**Remaining:** 1 issue (async IIFE - style preference only)
-
-See `SONARCLOUD_ISSUES.md` for complete details.
+SonarCloud was integrated and its issues fixed in November 2025, then removed from the repo in December 2026.
 
 ---
 
@@ -448,10 +426,6 @@ twitching_body/
 
 **Future Priority:**
 6. Optional: Fix async IIFE style issue (ES module conversion)
-7. Optional: Add C++ analysis to SonarCloud
-   - Generate compilation database for Arduino projects
-   - Configure build-wrapper for C++ analysis
-   - See: https://docs.sonarsource.com/sonarcloud/advanced-setup/languages/c-family/
 
 ---
 
@@ -468,7 +442,6 @@ twitching_body/
 
 **Quality Gates:**
 - ✅ All tests passing
-- ✅ SonarCloud scan passing
 - ✅ Codecov reporting correctly
 - ✅ No critical bugs/vulnerabilities
 - ✅ Code smells addressed
@@ -489,7 +462,6 @@ twitching_body/
   - Python config validation
 
 **Tools:**
-- SonarCloud: https://sonarcloud.io/project/overview?id=griswaldbrooks_halloween
 - Codecov: https://codecov.io/gh/griswaldbrooks/halloween
 - Local: `./scripts/run-coverage.sh`
 

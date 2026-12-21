@@ -14,7 +14,7 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       with:
-        fetch-depth: 0  # Shallow clones should be disabled for SonarCloud
+        fetch-depth: 0
         lfs: true
 
     - name: Install Pixi
@@ -72,65 +72,10 @@ jobs:
           pixi run test
         fi
 
-    - name: Fix LCOV paths for SonarCloud
+    - name: Make LCOV paths repo-relative for Codecov
       run: |
         chmod +x ./scripts/fix-lcov-paths.sh
         ./scripts/fix-lcov-paths.sh
-
-    - name: Generate Compilation Database for Hatching Egg
-      working-directory: ./hatching_egg
-      run: |
-        # Generate compile_commands.json for SonarCloud C++ analysis
-        # CURRENT ISSUE: Coverage parsed but not displayed
-        # See: SESSION_2025-11-11.md for investigation details
-        # Tool: python tools/sonarcloud_verify.py --component hatching_egg
-        pixi install
-        pixi run generate-compile-db || echo "⚠️ Compilation database generation failed (non-fatal)"
-
-    - name: Merge Compilation Databases and Coverage
-      run: |
-        # SonarCloud only accepts one compile_commands.json path
-        # Merge hatching_egg and cmake_prototype databases into one
-        echo "Merging compilation databases..."
-        python3 -c "
-        import json
-        import os
-
-        databases = []
-
-        # Load hatching_egg compile_commands.json
-        hatching_egg_db = 'hatching_egg/compile_commands.json'
-        if os.path.exists(hatching_egg_db):
-            with open(hatching_egg_db) as f:
-                databases.extend(json.load(f))
-            print(f'Loaded {len(json.load(open(hatching_egg_db)))} entries from hatching_egg')
-
-        # Load cmake_prototype compile_commands.json
-        cmake_db = 'cmake_prototype/build/compile_commands.json'
-        if os.path.exists(cmake_db):
-            with open(cmake_db) as f:
-                entries = json.load(f)
-                databases.extend(entries)
-            print(f'Loaded {len(entries)} entries from cmake_prototype')
-
-        # Write merged database to root
-        with open('compile_commands.json', 'w') as f:
-            json.dump(databases, f, indent=2)
-
-        print(f'Merged compilation database written: {len(databases)} total entries')
-        "
-
-        echo "Compilation database merged successfully"
-        ls -lh compile_commands.json
-
-        # Merge all .gcov files into a single directory for SonarCloud
-        # SonarCloud's sonar.cfamily.gcov.reportsPath only supports a single path
-        echo "Merging .gcov files from all projects..."
-        mkdir -p coverage-gcov
-        cp -v hatching_egg/coverage-cpp/*.gcov coverage-gcov/ 2>/dev/null || echo "No hatching_egg .gcov files"
-        cp -v cmake_prototype/coverage-cpp/*.gcov coverage-gcov/ 2>/dev/null || echo "No cmake_prototype .gcov files"
-        echo "Total .gcov files: $(ls coverage-gcov/*.gcov 2>/dev/null | wc -l)"
-        ls -lh coverage-gcov/
 
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v4
@@ -139,12 +84,6 @@ jobs:
         files: ./window_spider_trigger/coverage/lcov.info,./spider_crawl_projection/coverage/lcov.info,./hatching_egg/coverage-js/lcov.info
         fail_ci_if_error: false
         verbose: true
-
-    - name: SonarCloud Scan
-      uses: SonarSource/sonarqube-scan-action@v6
-      env:
-        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        SONAR_HOST_URL: https://sonarcloud.io
 
     - name: Upload coverage artifacts
       uses: actions/upload-artifact@v4
@@ -176,4 +115,4 @@ jobs:
           echo "✅ Hatching Egg coverage"
         fi
         echo ""
-        echo "View detailed reports in the artifacts or on SonarCloud"
+        echo "View detailed reports in the artifacts or on Codecov"

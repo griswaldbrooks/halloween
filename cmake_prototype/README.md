@@ -4,7 +4,6 @@ This prototype demonstrates the industry-standard approach to structuring Arduin
 - Shared library code (no duplication)
 - C++ unit tests with GoogleTest
 - Code coverage with gcovr
-- SonarCloud integration
 - Arduino-cli compatibility
 
 ## Quick Start
@@ -44,7 +43,6 @@ cmake_prototype/
 ├── coverage/                     # HTML coverage reports (gitignored)
 ├── CMakeLists.txt               # Root CMake configuration
 ├── pixi.toml                    # Build tasks and dependencies
-├── sonar-project.properties     # SonarCloud configuration
 └── .github/
     └── workflows/
         └── test-and-coverage.yml # CI/CD workflow
@@ -67,7 +65,7 @@ cmake_prototype/
 ### 3. Full Test Coverage
 - GoogleTest unit tests with 100% coverage capability
 - Coverage measured with gcov/gcovr (industry standard)
-- Both XML (for SonarCloud) and HTML (for humans) reports
+- Both XML (CI artifact) and HTML (for humans) reports
 - Automatic coverage threshold checking in CI
 
 ### 4. Arduino Compatible
@@ -75,12 +73,6 @@ cmake_prototype/
 - Library included via relative path (no Arduino library installation needed)
 - Compatible with Arduino IDE (with proper include paths)
 - Hardware-agnostic library code
-
-### 5. SonarCloud Ready
-- Coverage reports in SonarQube XML format
-- Automatic upload in CI/CD
-- Quality gate enforcement
-- Code quality analysis
 
 ## How It Works
 
@@ -218,12 +210,6 @@ TOTAL                               30      30  100%
 - Green = covered, Red = not covered
 - Click files to see details
 
-### SonarCloud
-- Coverage uploaded automatically in CI
-- Visible in SonarCloud dashboard
-- Quality gate checks coverage threshold
-- Historical tracking
-
 ## Testing Philosophy
 
 ### What We Test (lib/)
@@ -249,9 +235,8 @@ GitHub Actions workflow (`test-and-coverage.yml`) automatically:
 1. Builds project with CMake
 2. Runs all GoogleTest tests
 3. Generates coverage reports (XML + HTML)
-4. Uploads coverage to SonarCloud
+4. Uploads the HTML and XML reports as artifacts
 5. Checks coverage threshold (fails if < 80%)
-6. Uploads HTML report as artifact
 
 ## Migration Path
 
@@ -347,18 +332,12 @@ To add another library (e.g., animation_controller):
 - Verify arduino-cli is installed: `arduino-cli version`
 - Install Arduino platform: `arduino-cli core install arduino:avr`
 
-### SonarCloud not showing coverage
-- Verify coverage.xml was generated: `ls -la coverage.xml`
-- Check sonar-project.properties has correct path
-- Ensure SonarCloud token is set in GitHub secrets
-
 ## Resources
 
 - [CMake Documentation](https://cmake.org/documentation/)
 - [GoogleTest User's Guide](https://google.github.io/googletest/)
 - [gcovr Documentation](https://gcovr.com/)
 - [Arduino CLI Documentation](https://arduino.github.io/arduino-cli/)
-- [SonarCloud Documentation](https://sonarcloud.io/documentation)
 
 ## License
 

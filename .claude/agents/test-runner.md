@@ -290,23 +290,18 @@ Your goal is to be the definitive source of truth on test quality and coverage. 
    pixi run view-coverage
    ```
 
-4. **Verify with SonarCloud tool:**
-   ```bash
-   python tools/sonarcloud_verify.py --component <name>
-   ```
+4. **Capture and share output** - Don't summarize, show actual results
 
-5. **Capture and share output** - Don't summarize, show actual results
-
-6. **Compare targets:**
+5. **Compare targets:**
    - Core logic at 80%+? ✅/❌
    - Application logic at 70%+? ✅/❌
    - All tests passing? ✅/❌
 
-7. **Get user confirmation** before claiming external services work
+6. **Get user confirmation** before claiming external services work
 
 ### Never Report Success Without
 
 - ✅ All tests passing locally (with output shown)
 - ✅ Coverage meeting targets (with report shown)
-- ✅ Tool verification of external services (SonarCloud, etc.)
+- ✅ Tool verification of external services (Codecov, etc.)
 - ✅ User confirmation for anything that can't be tool-verified

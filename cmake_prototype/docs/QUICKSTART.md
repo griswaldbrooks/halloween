@@ -89,7 +89,7 @@ cat test/CMakeLists.txt
 # No manual path management needed!
 ```
 
-### 4. Coverage in SonarCloud Format
+### 4. Coverage XML
 ```bash
 # Check coverage XML format:
 head -5 coverage.xml
@@ -100,8 +100,6 @@ head -5 coverage.xml
 #   <file path="lib/servo_logic.cpp">
 #     <lineToCover lineNumber="3" covered="true"/>
 #     ...
-
-# This is exactly what SonarCloud expects!
 ```
 
 ## Compare with hatching_egg
@@ -213,10 +211,6 @@ arduino-cli compiles everything together.
 A: Yes! Just create lib/new_library/ and add CMakeLists.txt.
 See README.md section "Adding More Libraries".
 
-### Q: What about SonarCloud?
-A: The coverage.xml is in correct SonarQube format.
-See sonar-project.properties for configuration.
-
 ### Q: Do I need to learn CMake?
 A: Basic usage is simple (see CMakeLists.txt files).
 Advanced usage optional. Pixi tasks hide complexity.
@@ -260,7 +254,6 @@ This prototype demonstrates:
 - ✅ Zero code duplication
 - ✅ 100% test coverage
 - ✅ CMake + GoogleTest
-- ✅ SonarCloud compatible
 - ✅ Arduino compatible
 - ✅ Industry-standard tools
 - ✅ 67% faster builds

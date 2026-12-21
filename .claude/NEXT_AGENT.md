@@ -4,22 +4,6 @@
 
 ---
 
-## ⚠️ IMPORTANT: Always Check SonarCloud After Changes
-
-**After completing any task, ALWAYS check SonarCloud for new issues:**
-
-```bash
-# Check SonarCloud via API
-curl -s "https://sonarcloud.io/api/issues/search?componentKeys=griswaldbrooks_halloween&resolved=false&ps=10" | python3 -m json.tool
-
-# Or visit dashboard
-# https://sonarcloud.io/dashboard?id=griswaldbrooks_halloween
-```
-
-**Current SonarCloud Status:** 1 issue (explained skipped tests)
-
----
-
 ## 🎯 Current Status
 
 ### ✅ Recently Completed (2025-11-09)
@@ -167,30 +151,9 @@ test('SIGINT handler closes server gracefully', async () => {
 
 ---
 
-### Priority 3: SonarCloud Issue Resolution
-
-**Status:** 1 issue remaining
-**Effort:** 10 minutes (already fixed, waiting for scan)
-**Impact:** LOW - Already explained with TODOs
-
-**Current Issue:**
-- Rule: `javascript:S1607`
-- Location: `window_spider_trigger/server.test.js:209, 237`
-- Message: "Remove this unit test or explain why it is ignored"
-- **Fix Applied:** Added TODO comments explaining why tests are skipped
-- **Next Scan:** Should resolve automatically
-
-**Future Monitoring:**
-- Always check SonarCloud after merging code
-- Run: `curl -s "https://sonarcloud.io/api/issues/search?componentKeys=griswaldbrooks_halloween&resolved=false&ps=10"`
-- Target: 0 issues
-
----
-
 ## 📁 Key Files & Documentation
 
 ### Documentation
-- `SONARCLOUD_ISSUES.md` - Complete SonarCloud resolution history
 - `COVERAGE_ISSUES.md` - Detailed coverage improvement plan
 - `COVERAGE.md` - Full multi-language coverage documentation
 - `window_spider_trigger/README.md` - Project-specific coverage notes
@@ -210,7 +173,7 @@ test('SIGINT handler closes server gracefully', async () => {
 - `spider_crawl_projection/spider_crawl_projection.test.js` - Projection tests
 
 ### CI/CD
-- `.github/workflows/coverage.yml` - Coverage + SonarCloud workflow
+- `.github/workflows/coverage.yml` - Coverage workflow
 - `.github/workflows/unit-tests.yml` - Unit test workflow
 
 ---
@@ -231,15 +194,6 @@ cd hatching_egg && pixi run coverage
 # View reports
 cd window_spider_trigger && xdg-open coverage/index.html
 cd hatching_egg && pixi run view-coverage
-```
-
-### SonarCloud
-```bash
-# Check current issues
-curl -s "https://sonarcloud.io/api/issues/search?componentKeys=griswaldbrooks_halloween&resolved=false&ps=10" | python3 -m json.tool
-
-# Visit dashboard
-xdg-open "https://sonarcloud.io/dashboard?id=griswaldbrooks_halloween"
 ```
 
 ### Testing
@@ -303,7 +257,7 @@ if (dataCall) {
 1. Add console mocking to existing tests (30 min) → ~75% coverage
 2. Add server lifecycle tests (2 hours) → 80%+ coverage
 3. Update jest.config.js threshold to 80%
-4. Commit and verify SonarCloud passes
+4. Commit and verify CI passes
 
 **If you have 1 hour:**
 1. Add console mocking to existing tests (30 min)
@@ -322,12 +276,10 @@ if (dataCall) {
 - [ ] Statement coverage ≥ 80% (currently 65.28%)
 - [ ] All tests passing
 - [ ] Jest threshold updated to 80%
-- [ ] SonarCloud shows 0 issues
 - [ ] Documentation updated
 
 ### Project Completion
 - [ ] All 4 projects at 80%+ coverage
-- [ ] SonarCloud: 0 issues
 - [ ] CI/CD: All workflows passing
 - [ ] Documentation: Up to date
 
@@ -340,17 +292,8 @@ if (dataCall) {
 2. Run tests: `npm test` or `pixi run test`
 3. Check coverage: `npm run test:coverage`
 4. Commit and push
-5. **CHECK SONARCLOUD** (wait ~2 min for scan)
-6. Fix any new issues
-7. Update this documentation if needed
-
-**SonarCloud Check:**
-```bash
-# After pushing, wait ~2 minutes, then:
-curl -s "https://sonarcloud.io/api/issues/search?componentKeys=griswaldbrooks_halloween&resolved=false&ps=10" | python3 -m json.tool
-
-# Should return total: 0 or only known/documented issues
-```
+5. Check CI and fix any new failures
+6. Update this documentation if needed
 
 ---
 

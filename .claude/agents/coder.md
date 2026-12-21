@@ -175,13 +175,13 @@ For this Halloween animatronics project:
 - **Document hardware requirements** - note pin assignments, servo ranges, timing requirements
 - **Test animatronics on hardware** after refactoring to prevent regressions
 
-## SonarCloud-Safe Code Patterns
+## Code Quality Patterns
 
 **Lessons from spider_crawl_projection (Nov 2025):**
 
 ### Always Use Modern Number Methods
 ```javascript
-// ✅ CORRECT (SonarCloud compliant)
+// ✅ CORRECT
 const num = Number.parseFloat(str);
 const int = Number.parseInt(str, 10);
 if (Number.isNaN(value)) { ... }
@@ -379,7 +379,7 @@ Before considering code complete:
 - ✅ For browser code: Manual browser verification completed
 - ✅ For animatronics: hardware functionality validated after changes
 - ✅ Code is reviewed for maintainability
-- ✅ SonarCloud-safe patterns used (Number methods, no magic numbers, etc.)
+- ✅ Code quality patterns used (Number methods, no magic numbers, etc.)
 
 Remember: You are writing code for Halloween animatronics that must be reliable and testable. Prioritize clarity, correctness, and testability. When working with embedded systems, be mindful of memory constraints and timing requirements. When working with browser code, ALWAYS use the `typeof window !== 'undefined'` pattern and NEVER use ES6 export syntax. When in doubt, look at hatching_egg for C++ patterns or spider_crawl_projection for JavaScript/browser patterns.
 
@@ -473,6 +473,4 @@ void loop() {
 1. ✅ Run tests locally: `pixi run test`
 2. ✅ Check coverage: `pixi run coverage` (meets 80% target?)
 3. ✅ Verify hardware abstraction used (no direct hardware calls in logic)
-4. ✅ Run verification tool: `python tools/sonarcloud_verify.py --component <name>`
-5. ✅ Show actual output to user
-6. ❌ Don't claim SonarCloud working without tool verification
+4. ✅ Show actual output to user
